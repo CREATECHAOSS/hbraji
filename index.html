@@ -200,6 +200,26 @@ section{padding:40px 0}
 .stub::after{bottom:-9px}
 @media(max-width:520px){.stubs{grid-template-columns:minmax(0,1fr);gap:14px}.stub{min-height:0}.stub .main{padding:12px 12px 10px 14px;gap:0}}
 
+/* developing polaroids */
+.pols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 30px;margin-top:34px}
+.pol{position:relative;display:block;width:100%;border:0;padding:12px 12px 0;background:#fff;box-shadow:0 14px 24px -16px rgba(75,59,54,.6);cursor:pointer;text-align:center}
+.pol:nth-child(1){transform:rotate(-2.4deg)}
+.pol:nth-child(2){transform:rotate(2deg) translateY(16px)}
+.pol:nth-child(3){transform:rotate(1.5deg)}
+.pol:nth-child(4){transform:rotate(-1.8deg) translateY(12px)}
+.pol:nth-child(5){transform:rotate(-1.2deg)}
+.pol:nth-child(6){transform:rotate(2.2deg) translateY(14px)}
+.pol .tape{top:-13px;left:50%;margin-left:-45px;width:90px;height:24px}
+.ph{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#3a302a}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(1) brightness(.3) contrast(.7) blur(3px);transition:filter 4s ease}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#5c4c40,#362d27);opacity:.96;transition:opacity 4s ease}
+.pol.dev .ph img{filter:none}
+.pol.dev .ph::after{opacity:0}
+.pol .hint{position:absolute;left:0;right:0;top:12px;aspect-ratio:4/5;display:grid;place-items:center;z-index:2;color:#efe3cf;font-family:'Special Elite',monospace;font-size:14px;transition:opacity .8s}
+.pol.dev .hint{opacity:0}
+.pol .pc{display:grid;place-items:center;min-height:78px;padding:12px 6px 14px;font-family:'Homemade Apple',cursive;font-size:14px;line-height:1.9;color:var(--ink)}
+@media(max-width:560px){.pols{grid-template-columns:minmax(0,1fr);gap:34px}.pol{width:86%}.pol:nth-child(even){margin-left:auto}.pol:nth-child(2),.pol:nth-child(4),.pol:nth-child(6){transform:rotate(2deg)}}
+
 .petal{position:fixed;top:-30px;width:12px;height:16px;border-radius:70% 0 70% 0;pointer-events:none;z-index:50;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),112vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.strip path{stroke-dashoffset:0}}
@@ -231,6 +251,19 @@ section{padding:40px 0}
       <h1 class="hand nm">Raji</h1>
       <p class="type">a little scrapbook, just for you</p>
     </div>
+  </div>
+</section>
+
+<section>
+  <h2>a few favourites</h2>
+  <p class="cap">tap each one to develop it. be patient. unlike the babies, these are worth the wait.</p>
+  <div class="pols" id="pols">
+    <button class="pol"><span class="tape tp2"></span><span class="ph"><img src="photos/1.jpg" alt="Raji smiling in an ornate golden church" loading="lazy"></span><span class="hint">tap to develop</span><span class="pc">even all that gold couldn’t compete with this smile</span></button>
+    <button class="pol"><span class="tape tp1"></span><span class="ph"><img src="photos/2.jpg" alt="Raji taking a mirror selfie in a black blazer" loading="lazy"></span><span class="hint">tap to develop</span><span class="pc">off duty, and dangerously stylish</span></button>
+    <button class="pol"><span class="tape tp3"></span><span class="ph"><img src="photos/3.jpg" alt="Raji smiling at a dinner table" loading="lazy"></span><span class="hint">tap to develop</span><span class="pc">this smile. that’s the whole caption.</span></button>
+    <button class="pol"><span class="tape tp2"></span><span class="ph"><img src="photos/4.jpg" alt="Raji in her white coat at work" loading="lazy"></span><span class="hint">tap to develop</span><span class="pc">Dr. Raji, doing what she does best</span></button>
+    <button class="pol"><span class="tape tp1"></span><span class="ph"><img src="photos/5.jpg" alt="Raji holding a newborn baby" loading="lazy"></span><span class="hint">tap to develop</span><span class="pc">welcoming tiny humans, one at a time</span></button>
+    <button class="pol"><span class="tape tp3"></span><span class="ph"><img src="photos/6.jpg" alt="Raji in scrubs in the operating theatre" loading="lazy"></span><span class="hint">tap to develop</span><span class="pc">scrubbed in, and still smiling</span></button>
   </div>
 </section>
 
@@ -562,6 +595,17 @@ section{padding:40px 0}
       say.textContent = busy[bi % busy.length];
       bi++;
     }
+  });
+
+
+  /* polaroids */
+  let devd = 0;
+  $('pols').addEventListener('click', (e) => {
+    const p = e.target.closest('.pol');
+    if (!p || p.classList.contains('dev')) return;
+    p.classList.add('dev');
+    devd++;
+    if (devd === 6) setTimeout(() => petalsFall(30), 3200);
   });
 
   /* open */
